@@ -13,7 +13,7 @@ This is a very simple Flask Application example that calls some APIs.
     API                     Website                                     Comment
     ----------------------  ------------------------------------------  ----------------------------------------------------------------------------------
     Jikan                   https://jikan.moe/                          Jikan (時間) is an open-source PHP & REST API for MyAnimeList.net. 
-                                                                        It parses the website to satisfy the need for an API.
+                                                                        It parses the website to satisfy the need for an API. Docs: https://docs.api.jikan.moe/
 
     PokéAPI                 https://pokeapi.co/                         Provides a RESTful API interface to highly detailed objects built from thousands
                                                                         of lines of data related to Pokémon.
@@ -21,7 +21,7 @@ This is a very simple Flask Application example that calls some APIs.
     NASA APOD               https://api.nasa.gov/                       One of the most popular websites at NASA,the Astronomy Picture of the Day. 
                                                                         Each day a different image or photograph of our fascinating universe is featured, 
                                                                         along with a brief explanation written by a professional astronomer.
-                                                                        https://apod.nasa.gov/apod/ .
+                                                                        https://science.nasa.gov/apod/ .
 
     NASA Asteroids NeoWs    https://api.nasa.gov/                       NeoWs (Near Earth Object Web Service) is a RESTful web service for near earth 
                                                                         Asteroid information. 

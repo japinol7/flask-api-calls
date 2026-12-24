@@ -20,9 +20,10 @@
         <form class="nasa-form-class"  id="nasa_form_apod_random"
               action="/nasa-apod" method="POST" style="background:#b2c8f6">
             <p><strong>Search random APODs</strong></p>
+            <p><strong>Note that they will be taken from the las 100 APODS.</strong></p>
             <p><strong>How many APODs to search</strong></p>
             <input name="nasa_apod_random_total" id="nasa_apod_random_total" type="number"
-                   placeholder="Eg: 5" required>
+                   placeholder="Eg: 5" required min="1" max="100">
             <button class="submit-apod-random">Submit</button>
         </form>
     </div>
@@ -34,7 +35,7 @@
                 <strong> Retrieve a list of Astronomy Picture of the Day based by date range or randomly.</strong> <br>
             </p>
             <p> You can check the NASA APOD website here:
-                <span class="body_small"><a href="https://apod.nasa.gov/apod/">https://apod.nasa.gov/apod/</a> </span>
+                <span class="body_small"><a href="https://science.nasa.gov/apod/">https://science.nasa.gov/apod/</a> </span>
             <p>
                 {%  if form_executed == 'nasa_form_apod_random' %}
                         # random APODs for <strong>{{ apods[0] and apods[0][0] or apods[0] }}</strong> searches found on
@@ -62,10 +63,8 @@
                 <th>Date</th>
                 <th>Title</th>
                 <th>Media Type</th>
-                <th>URL</th>
-                <th>HD URL</th>
+                <th>APOD URL / Image HD URL</th>
                 <th>Copyright</th>
-                <th>Service Version</th>
             </tr>
             </thead>
             {% if apods and apods[2] %}
@@ -76,14 +75,16 @@
                         <td>{{ item.date }}</td>
                         <td>{{ item.title }}</td>
                         <td>{{ item.media_type }}</td>
-                        <td class="body_small"><a href="{{ item.url }}">{{ item.url }}</a></td>
-                        <td class="body_small"><a href="{{ item.url_hd }}">{{ item.url_hd }}</a></td>
-                        <td>{{ item.copyright }}</td>
-                        <td>{{ item.service_version }}</td>
+                        <td class="body_small">
+                            <a href="{{ item.url }}">{{ item.url }}</a> <br>
+                            <a href="{{ item.url_hd }}">{{ item.url_hd }}</a>
+                        </td>
+                        <td>{{ item.copyright | safe }}</td>
                     </tr>
                     <tr>
                         <td></td>     <td></td>     <td></td>     <td></td>
-                        <td>{{ item.explanation }}</td>
+                        <td>{{ item.explanation | safe }}</td>
+                        <td></td>
                     </tr>
                 {% endfor %}
                 </tbody>
@@ -92,8 +93,7 @@
                 <tr>
                     <td></td>     <td></td>     <td></td>     <td></td>
                     <td class="body_small"></td>
-                    <td class="body_small"></td>
-                    <td></td>     <td></td>
+                    <td></td>
                 </tr>
                 </tbody>
 		    {% endif %}
